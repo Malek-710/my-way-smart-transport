@@ -158,16 +158,34 @@ projet_SAP: [MY_WAY]
                     database/ : modèle relationnel, scripts SQL
                     tickets/ : suivi des tâches
 
+             Liaison du projet local avec GitHub :
+                       git remote add origin https://github.com/Malek-710/my-way-smart-transport.git
+                                   --> Lie le dossier local au dépôt GitHub (le nom "origin" = le lien vers GitHub).
+                       git branch -M main
+                                    --> Renomme ta branche principale en "main" (pour être compatible avec GitHub).
+                       git push -u origin main
+                                     --> Envoie ton code sur GitHub et mémorise le lien (-u = se souvenir).
+                       git status
+                                 -->érifie l'état : tout est bien envoyé, rien à faire de plus.
 
-              commandes git de base:
-                          git init  -->	Initialise dépôt
-                          git add .-->   Ajoute tout
-                          git commit -m "Initial commit - project structure"	-->  Valide version
-                          git branch -M main   -->	Renomme branche principale
-                          git remote add origin <lien-du-repo>	  -->Lie dépôt distant
-                          git push -u origin main	-->  Envoie premier push
+7--> Créer la branche develop :
+                       Commandes utilisées  :             
+                                  git checkout -b develop   -->crée une nouvelle branche nommée develop
+                                  git push -u origin develop --> envoie la branche develop vers GitHub
+                                                                 relie la branche locale avec la branche distante
 
-
-
-
- 
+ 8 -->   Créer les branches à développer des tickets 
+                                Structure recommandée
+                                     main
+                                      |__develop
+                                      |__feature/database
+                                      |__feature/uml
+                                      |__feature/sap
+                                      |__feature/documentation
+                                      |__feature/development
+                              
+                              on répète ces 3 commandes pour chaque nouvelle branche :
+                                    Pour feature/sap:
+                                      git checkout develop
+                                      git checkout -b feature/sap
+                                      git push -u origin feature/sap
