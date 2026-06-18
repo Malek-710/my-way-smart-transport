@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transport Tunis - Réservation</title>
+    <style>
+        /* CSS sera inséré ici */
+    </style>
+    <link rel="stylesheet" href="par.css">
+    
+
+</head>
+<body>
+
+    <!-- Navigation -->
+    <div class="nav-bar">
+        <div class="nav-container">
+            <div class="logo">🚍 Transport Tunis</div>
+            <ul class="nav-links">
+                <li><a href="#" id="nav-home" onclick="showPage('home')">🏠 Accueil</a></li>
+                <li><a href="#" id="nav-trajets" onclick="showPage('trajets')">🔍 Trajets</a></li>
+                <li><a href="#" id="nav-abos" onclick="showPage('abos')">🎫 Abonnements</a></li>
+                <li><a href="#" id="nav-live" onclick="showPage('live')">📡 Direct</a></li>
+                <li><a href="#" id="nav-mesres" onclick="showPage('mesres')">📋 Mes réservations</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Page Accueil -->
+    <div id="page-home" class="page active">
+        <div class="container">
+            <div class="hero">
+                <div class="hero-title">Transport Tunis 🚌</div>
+                <div class="hero-subtitle">Déplacez-vous simplement dans tout Tunis et sa banlieue</div>
+            </div>
+            <div id="search-block-home"></div>
+        </div>
+    </div>
+
+    <!-- Page Trajets -->
+    <div id="page-trajets" class="page">
+        <div class="container">
+            <div id="search-block-trajets"></div>
+        </div>
+    </div>
+
+    <!-- Page Abonnements -->
+    <div id="page-abos" class="page">
+        <div class="container">
+            <div class="subscriptions-header">
+                <div class="period-buttons">
+                    <button class="period-btn active" onclick="renderSubscriptions('mensuel')">📆 Mensuel</button>
+                    <button class="period-btn" onclick="renderSubscriptions('semestriel')">📅 Semestriel</button>
+                    <button class="period-btn" onclick="renderSubscriptions('annuel')">📅 Annuel</button>
+                    <button class="period-btn" onclick="renderSubscriptions('etudiant')">🎓 Étudiant</button>
+                    <button class="period-btn" onclick="renderSubscriptions('hebdo')">📆 Hebdomadaire</button>
+                </div>
+            </div>
+            <div id="subscriptions-grid" class="subscriptions-grid"></div>
+        </div>
+    </div>
+
+    <!-- Page Live -->
+    <div id="page-live" class="page">
+        <div class="container">
+            <div class="live-header">
+                <div class="live-title">🚦 Trafic en temps réel</div>
+                <div class="live-subtitle">Mise à jour instantanée</div>
+            </div>
+            <div id="live-rows" class="live-container"></div>
+        </div>
+    </div>
+
+    <!-- Page Mes réservations -->
+    <div id="page-mesres" class="page">
+        <div class="container">
+            <div class="reservations-header">
+                <div class="reservations-title">📋 Mes réservations</div>
+            </div>
+            <div id="reservations-list"></div>
+        </div>
+    </div>
+
+    <!-- Modale Réservation -->
+    <div id="modal-reservation" class="modal-overlay" onclick="if(event.target===this) closeModal()">
+        <div class="modal">
+            <div class="modal-header">
+                <div>Réserver un trajet</div>
+                <button class="modal-close" onclick="closeModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div id="trip-summary"></div>
+                <div class="seat-section">
+                    <div class="seat-section-title">Choisissez votre siège</div>
+                    <div id="seat-grid" class="seat-grid"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-modal-cancel" onclick="closeModal()">Annuler</button>
+                <button class="btn-modal-confirm" onclick="confirmReservation()">Confirmer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modale Abonnement -->
+    <div id="modal-subscription" class="modal-overlay" onclick="if(event.target===this) closeModal()">
+        <div class="modal">
+            <div class="modal-header">
+                <div>Souscrire à un abonnement</div>
+                <button class="modal-close" onclick="closeModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div id="sub-summary"></div>
+                <div class="payment-section">
+                    <div class="payment-title">💰 Mode de paiement</div>
+                    <div class="payment-grid">
+                        <div class="payment-method selected" onclick="selectPayment('sub','Carte')">💳 Carte bancaire</div>
+                        <div class="payment-method" onclick="selectPayment('sub','Mobile')">📱 Mobile Money</div>
+                        <div class="payment-method" onclick="selectPayment('sub','Cash')">💵 Espèce (agence)</div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-modal-cancel" onclick="closeModal()">Annuler</button>
+                <button class="btn-modal-confirm" onclick="confirmSubscription()">Payer et souscrire</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="par.js"></script>  <!--JavaScript sera inséré ici-->
+</body>
+</html>
